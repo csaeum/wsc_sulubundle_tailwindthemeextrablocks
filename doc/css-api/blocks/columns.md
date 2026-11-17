@@ -18,7 +18,11 @@ The blocks inside a column are rendered by the normal block dispatcher, so they 
 | `.iw-block-columns--cols-2` | Two columns from `md`. |
 | `.iw-block-columns--cols-3` | Two columns from `md`, three from `lg`. |
 | `.iw-block-columns--cols-4` | Two columns from `md`, four from `lg`. |
-| `.iw-block-columns--gap-none` / `--gap-sm` / `--gap-md` / `--gap-lg` / `--gap-xl` | Gap chosen in the admin (**Settings > Column gap**). |
+| `.iw-block-columns--gap-none` | Gap `none`, chosen in the admin (**Settings > Column gap**). |
+| `.iw-block-columns--gap-sm` | Gap `sm`, chosen in the admin (**Settings > Column gap**). |
+| `.iw-block-columns--gap-md` | Gap `md`, chosen in the admin (**Settings > Column gap**). |
+| `.iw-block-columns--gap-lg` | Gap `lg`, chosen in the admin (**Settings > Column gap**). |
+| `.iw-block-columns--gap-xl` | Gap `xl`, chosen in the admin (**Settings > Column gap**). |
 
 ### Elements
 
