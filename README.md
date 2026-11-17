@@ -6,8 +6,12 @@ Additional content blocks for
 bundle depends on it and registers extra block types next to the original ones
 via `sulu_admin.templates.block.directories`.
 
-> Status: work in progress. The bundle skeleton exists, the first block
-> (`columns`) is under construction.
+Blocks:
+
+| Block | What it does |
+|-------|--------------|
+| `columns` | 2, 3 or 4 columns side by side, each column takes any other block |
+| `locations` | One map with several pins (the theme's `location` block has one) |
 
 ## Requirements
 
@@ -38,14 +42,31 @@ via `sulu_admin.templates.block.directories`.
    @source "../../vendor/wsc/sulubundle-tailwindthemeextrablocks/templates";
    ```
 
-4. Build the assets and clear the cache:
+4. Only for the `locations` block: add the JavaScript package of this bundle
+   (the Stimulus controller of the map) to your `package.json`, next to the
+   theme package, and enable it in `assets/controllers.json`:
+
+   ```json
+   "@wsc/sulubundle-tailwindthemeextrablocks": "file:vendor/wsc/sulubundle-tailwindthemeextrablocks/assets"
+   ```
+
+   ```json
+   "@wsc/sulubundle-tailwindthemeextrablocks": {
+       "locations_map": { "enabled": true, "fetch": "lazy" }
+   }
+   ```
+
+   It builds on the map controller and `leaflet` of the theme bundle, which
+   are already installed.
+
+5. Build the assets and clear the cache:
 
    ```bash
    npm run build
    bin/console cache:clear
    ```
 
-5. Offer the block on your pages (see "Using the columns block in the Default page").
+6. Offer the blocks on your pages (see "Using the blocks in the Default page").
 
 ## Columns block
 
@@ -61,7 +82,23 @@ Limits worth knowing:
   `xi:include` into `vendor/itech-world/`. With a composer **path repository**
   use `"options": {"symlink": false}`, otherwise the path does not resolve.
 
-## Using the columns block in the Default page
+## Locations block
+
+One map with several pins. Each pin is a Sulu location field; the map shows
+all of them and fits them into view. Layout: map only, or the map with a list of
+the pins next to it. Map height: small, medium, large.
+
+- **Settings come from the theme.** Tile provider, custom tile URL, scroll-zoom
+  mode, marker image/icon and the consent handling are the ones of
+  **Components > Maps** in the theme settings; there is nothing to configure twice.
+- The Stimulus controller `wsc-locations-map` extends the map controller of the
+  theme bundle. It depends on methods that are not a public API of the theme;
+  `LocationsMapControllerContractTest` fails when they disappear.
+- The four tile presets are a copy of the theme's table;
+  `LocationsTemplateContractTest` fails when the theme changes them.
+- Can be placed inside a column of the columns block.
+
+## Using the blocks in the Default page
 
 The page template "Default page" of the theme bundle lists its blocks in the
 theme bundle, which this bundle cannot extend. Copy the ready-made template into
@@ -75,7 +112,8 @@ bin/adminconsole cache:clear
 
 A template of the project wins over the one of the theme bundle (same key
 `iw_theme_default`), so "Default page" now offers **Columns** next to all other
-blocks. For your own page templates add `<type ref="columns"/>` to their block list.
+blocks, plus **Locations (multiple pins)**. For your own page templates add
+`<type ref="columns"/>` and `<type ref="locations"/>` to their block list.
 
 > Why not automatically? Sulu builds the admin form of a page from the template
 > and its JSON schema. When a bundle registers a second file with the key of an
@@ -92,7 +130,7 @@ blocks. For your own page templates add `<type ref="columns"/>` to their block l
 | `examples/` | Ready-to-copy page template with the columns block |
 | `templates-override/` | Replaces the block dispatcher of the theme bundle so it also renders the blocks of this bundle |
 | `translations/` | Admin translations (FR, EN, DE) |
-| `assets/` | Frontend assets |
+| `assets/` | Frontend assets: Stimulus controller of the locations map |
 | `doc/css-api/blocks/` | CSS API documentation per block |
 | `tests/` | PHPUnit tests |
 
