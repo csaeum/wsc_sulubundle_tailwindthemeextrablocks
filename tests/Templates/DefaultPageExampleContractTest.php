@@ -45,6 +45,7 @@ final class DefaultPageExampleContractTest extends TestCase
 
         $expected = self::blockTypes(self::xpath($theme . '/config/templates/fragments/page-blocks.xml'));
         $expected[] = 'columns';
+        $expected[] = 'locations';
         sort($expected);
 
         $actual = self::blockTypes(self::xpath(ThemeBundleLocator::root() . self::EXAMPLE));

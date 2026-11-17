@@ -70,7 +70,8 @@ final class ColumnsBlockXmlContractTest extends TestCase
             $dom->load($file);
             $themeTypes[] = trim((string) (new \DOMXPath($dom))->evaluate('string(//*[local-name()="key"])'));
         }
-        $themeTypes = array_values(array_unique($themeTypes));
+        // The other blocks of this bundle are offered in a column as well.
+        $themeTypes = array_values(array_unique([...$themeTypes, 'locations']));
         sort($themeTypes);
 
         $referenced = self::referencedTypes();

@@ -50,6 +50,7 @@
             </meta>
             <types>
             <type ref="columns"/>
+            <type ref="locations"/>
             <type ref="text"/>
             <type ref="text_images"/>
             <type ref="gallery"/>

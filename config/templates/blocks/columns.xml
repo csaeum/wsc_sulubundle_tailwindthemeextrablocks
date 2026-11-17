@@ -61,6 +61,7 @@
                                 <type ref="cards"/>
                                 <type ref="linked_pages"/>
                                 <type ref="location"/>
+                                <type ref="locations"/>
                                 <type ref="form"/>
                                 <type ref="document"/>
                                 <type ref="testimonial"/>
