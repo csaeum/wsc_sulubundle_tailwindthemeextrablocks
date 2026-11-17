@@ -1,0 +1,125 @@
+<?xml version="1.0" ?>
+<!--
+    Global block type: Locations
+
+    One map with several pins. The location block of the theme bundle shows a
+    single pin; this block takes a list of pins (each a Sulu location field)
+    and shows them on one map that fits all of them into view.
+
+    The shared fragments are included straight from the theme bundle, which is
+    a sibling in vendor/ (see the note in columns.xml about "symlink": false).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>locations</key>
+    <meta>
+        <title>wsc_sulu_tailwind_theme_extra_blocks.block.locations</title>
+    </meta>
+
+    <properties>
+        <!-- ── Content ── -->
+        <section name="content">
+            <meta><title>iw_sulu_tailwind_theme.content</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-heading.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <property name="contentHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.content_group_pins</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <block name="pins" default-type="pin" minOccurs="1">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.pins</title>
+                    </meta>
+                    <types>
+                        <type name="pin">
+                            <meta>
+                                <title>wsc_sulu_tailwind_theme_extra_blocks.pin</title>
+                            </meta>
+                            <properties>
+                                <property name="location" type="location" mandatory="true">
+                                    <meta><title>iw_sulu_tailwind_theme.location</title></meta>
+                                </property>
+                            </properties>
+                        </type>
+                    </types>
+                </block>
+            </properties>
+        </section>
+
+        <!-- ── Appearance ── -->
+        <section name="appearance">
+            <meta><title>iw_sulu_tailwind_theme.appearance</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-variant.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+
+        <!-- ── Settings ── -->
+        <section name="settings">
+            <meta><title>iw_sulu_tailwind_theme.settings</title></meta>
+            <properties>
+                <property name="locationsHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_group</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="layout" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="map_only"/>
+                        <param name="values" type="collection">
+                            <param name="map_only"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_map_only</title></meta></param>
+                            <param name="map_with_list"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_map_with_list</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="mapHeight" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="md"/>
+                        <param name="values" type="collection">
+                            <param name="sm"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_sm</title></meta></param>
+                            <param name="md"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_md</title></meta></param>
+                            <param name="lg"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-spacing.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-card-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-image-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-surfaces.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+    </properties>
+</template>
