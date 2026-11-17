@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+/composer.lock
+.env.local
+.env.*.local
+.DS_Store
+npm-debug.log
+yarn-error.log
+/.phpunit.result.cache
+/.phpunit.cache/
+/.php-cs-fixer.cache
+*.iml
