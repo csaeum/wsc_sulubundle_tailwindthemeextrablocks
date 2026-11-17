@@ -48,6 +48,20 @@ via `sulu_admin.templates.block.directories`.
 5. Offer the block in your page templates with
    `<type ref="columns"/>` (available once the columns block is implemented).
 
+## Columns block
+
+A layout container with 2, 3 or 4 columns (stacked on mobile). Every column
+takes **any global block of the theme bundle**, except the columns block itself:
+a column inside a column is deliberately not offered.
+
+Limits worth knowing:
+
+- The block types a column offers are listed in `config/templates/blocks/columns.xml`.
+  When the theme bundle gets a new block, it has to be added there.
+- The block shares the theme bundle's settings fragments through a relative
+  `xi:include` into `vendor/itech-world/`. With a composer **path repository**
+  use `"options": {"symlink": false}`, otherwise the path does not resolve.
+
 ## Structure
 
 | Directory | Content |
@@ -55,6 +69,7 @@ via `sulu_admin.templates.block.directories`.
 | `src/` | Bundle class |
 | `config/templates/blocks/` | Block definitions (Sulu XML), registered with the admin |
 | `templates/` | Twig templates of the blocks |
+| `templates-override/` | Replaces the block dispatcher of the theme bundle so it also renders the blocks of this bundle |
 | `translations/` | Admin translations (FR, EN, DE) |
 | `assets/` | Frontend assets |
 | `doc/css-api/blocks/` | CSS API documentation per block |
