@@ -71,7 +71,7 @@ final class BundleConfigurationTest extends TestCase
     {
         $builder = new ContainerBuilder();
         foreach ($aliases as $alias) {
-            $builder->registerExtension(new class($alias) extends Extension {
+            $builder->registerExtension(new class ($alias) extends Extension {
                 public function __construct(private readonly string $alias)
                 {
                 }

@@ -40,7 +40,13 @@ final class ThemeBundleLocator
             return null;
         }
 
-        return null !== $path && false !== realpath($path) ? realpath($path) : null;
+        if (null === $path) {
+            return null;
+        }
+
+        $real = realpath($path);
+
+        return false !== $real ? $real : null;
     }
 
     /**

@@ -72,7 +72,10 @@ final class ColumnsTemplateContractTest extends TestCase
     {
         $dispatcher = self::read(self::DISPATCHER);
 
-        self::assertSame(1, preg_match("~'columns': '@WscSuluBundleTailwindThemeExtraBlocks/([^']+)'~", $dispatcher, $match));
+        $found = preg_match("~'columns': '@WscSuluBundleTailwindThemeExtraBlocks/([^']+)'~", $dispatcher, $match);
+
+        self::assertSame(1, $found);
+        self::assertArrayHasKey(1, $match);
         self::assertFileExists(ThemeBundleLocator::root() . '/templates/' . $match[1]);
     }
 
