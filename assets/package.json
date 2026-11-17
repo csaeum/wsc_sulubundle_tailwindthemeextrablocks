@@ -1,0 +1,20 @@
+{
+    "name": "@wsc/sulubundle-tailwindthemeextrablocks",
+    "description": "Frontend assets (Stimulus controllers) for WscSuluBundleTailwindThemeExtraBlocks",
+    "license": "MIT",
+    "symfony": {
+        "controllers": {
+            "locations_map": {
+                "main": "controllers/locations_map_controller.js",
+                "name": "wsc-locations-map",
+                "fetch": "lazy",
+                "enabled": true
+            }
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0",
+        "@itech-world/sulu-tailwind-theme-bundle": "*",
+        "leaflet": "^1.9.4"
+    }
+}
