@@ -1,0 +1,19 @@
+{
+    "wsc_sulu_tailwind_theme_extra_blocks.block.columns": "Colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.content_group_columns": "Colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.column": "Colonne",
+    "wsc_sulu_tailwind_theme_extra_blocks.column_blocks": "Contenu de la colonne",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_group": "Colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count": "Nombre de colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_info": "Nombre de colonnes côte à côte à partir de la largeur tablette. Sur mobile, les colonnes sont empilées. Ajoutez autant de colonnes que choisi ; les suivantes passent à la ligne.",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_2": "2 colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_3": "3 colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_4": "4 colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap": "Espacement des colonnes",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_info": "Espace entre les colonnes (et entre les lignes lorsqu'elles passent à la ligne).",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_none": "Aucun",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_sm": "Petit",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_md": "Moyen",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_lg": "Grand",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_xl": "Très grand"
+}

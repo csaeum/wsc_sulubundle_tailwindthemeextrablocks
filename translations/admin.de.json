@@ -1,0 +1,19 @@
+{
+    "wsc_sulu_tailwind_theme_extra_blocks.block.columns": "Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.content_group_columns": "Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.column": "Spalte",
+    "wsc_sulu_tailwind_theme_extra_blocks.column_blocks": "Inhalt der Spalte",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_group": "Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count": "Anzahl der Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_info": "Anzahl der Spalten nebeneinander ab Tablet-Breite. Auf dem Handy werden die Spalten untereinander gestapelt. Legen Sie so viele Spalten an wie gewählt; weitere brechen in die nächste Zeile um.",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_2": "2 Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_3": "3 Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_count_4": "4 Spalten",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap": "Spaltenabstand",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_info": "Abstand zwischen den Spalten (und zwischen den Zeilen, wenn sie umbrechen).",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_none": "Kein Abstand",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_sm": "Klein",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_md": "Mittel",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_lg": "Groß",
+    "wsc_sulu_tailwind_theme_extra_blocks.columns_gap_xl": "Sehr groß"
+}
