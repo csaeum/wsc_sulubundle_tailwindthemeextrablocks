@@ -1,0 +1,148 @@
+<?xml version="1.0" ?>
+<!--
+    Global block type: Columns
+
+    A layout container with 2, 3 or 4 columns side by side. Every column takes
+    any global block of the theme bundle, except this one: a column inside a
+    column is deliberately not offered (and would make Sulu resolve the block
+    types endlessly).
+
+    The shared fragments are included straight from the theme bundle, which is
+    a sibling in vendor/ (vendor/itech-world/sulu-tailwind-theme-bundle). With a
+    composer path repository the bundle is symlinked and PHP resolves the real
+    path, so use "symlink": false there (see README).
+
+    The list of block types below has to follow the theme bundle: a new block
+    there must be added here. ColumnsBlockTypesContractTest compares both.
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>columns</key>
+    <meta>
+        <title>wsc_sulu_tailwind_theme_extra_blocks.block.columns</title>
+    </meta>
+
+    <properties>
+        <!-- ── Content ── -->
+        <section name="content">
+            <meta><title>iw_sulu_tailwind_theme.content</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-heading.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <property name="contentHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.content_group_columns</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <block name="items" default-type="column" minOccurs="1">
+                    <types>
+                        <type name="column">
+                            <meta>
+                                <title>wsc_sulu_tailwind_theme_extra_blocks.column</title>
+                            </meta>
+                            <properties>
+                                <block name="blocks" default-type="text" minOccurs="0">
+                                    <meta>
+                                        <title>wsc_sulu_tailwind_theme_extra_blocks.column_blocks</title>
+                                    </meta>
+                                    <types>
+                                <type ref="text"/>
+                                <type ref="text_images"/>
+                                <type ref="gallery"/>
+                                <type ref="key_figures"/>
+                                <type ref="timeline"/>
+                                <type ref="cards"/>
+                                <type ref="linked_pages"/>
+                                <type ref="location"/>
+                                <type ref="locations"/>
+                                <type ref="form"/>
+                                <type ref="document"/>
+                                <type ref="testimonial"/>
+                                <type ref="accordion"/>
+                                <type ref="iframe"/>
+                                <type ref="code"/>
+                                <type ref="separator"/>
+                                <type ref="article_carousel"/>
+                                <type ref="article_featured"/>
+                                <type ref="article_list"/>
+                                </types>
+                                </block>
+                            </properties>
+                        </type>
+                    </types>
+                </block>
+            </properties>
+        </section>
+
+        <!-- ── Appearance ── -->
+        <section name="appearance">
+            <meta><title>iw_sulu_tailwind_theme.appearance</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-variant.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+
+        <!-- ── Settings ── -->
+        <section name="settings">
+            <meta><title>iw_sulu_tailwind_theme.settings</title></meta>
+            <properties>
+                <property name="columnsHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_group</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="columns" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.columns_count</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.columns_count_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="2"/>
+                        <param name="values" type="collection">
+                            <param name="2"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_count_2</title></meta></param>
+                            <param name="3"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_count_3</title></meta></param>
+                            <param name="4"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_count_4</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="columnGap" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="md"/>
+                        <param name="values" type="collection">
+                            <param name="none"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_none</title></meta></param>
+                            <param name="sm"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_sm</title></meta></param>
+                            <param name="md"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_md</title></meta></param>
+                            <param name="lg"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_lg</title></meta></param>
+                            <param name="xl"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.columns_gap_xl</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-spacing.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-surfaces.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+    </properties>
+</template>

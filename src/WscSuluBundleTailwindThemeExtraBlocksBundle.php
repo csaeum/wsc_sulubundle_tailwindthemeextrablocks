@@ -26,7 +26,7 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 class WscSuluBundleTailwindThemeExtraBlocksBundle extends AbstractBundle
 {
     /**
-     * Prepends the Sulu admin configuration of this bundle.
+     * Prepends the Sulu admin and Twig configuration of this bundle.
      */
     public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
     {
@@ -39,6 +39,17 @@ class WscSuluBundleTailwindThemeExtraBlocksBundle extends AbstractBundle
                             'wsc_sulu_tailwind_theme_extra_blocks' => __DIR__ . '/../config/templates/blocks',
                         ],
                     ],
+                ],
+            ]);
+        }
+
+        if ($builder->hasExtension('twig')) {
+            // Replaces the block dispatcher of the theme bundle with one that also
+            // knows the blocks of this bundle. Paths configured here win over the
+            // templates of the bundles, see templates-override/.
+            $builder->prependExtensionConfig('twig', [
+                'paths' => [
+                    __DIR__ . '/../templates-override' => 'ItechWorldSuluTailwindTheme',
                 ],
             ]);
         }

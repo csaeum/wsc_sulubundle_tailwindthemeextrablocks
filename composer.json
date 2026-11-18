@@ -3,7 +3,13 @@
     "description": "Additional content blocks (columns container) for itech-world/sulu-tailwind-theme-bundle on Sulu CMS 3.x",
     "type": "sulu-bundle",
     "license": "MIT",
-    "keywords": ["sulu", "symfony", "tailwind", "blocks", "columns"],
+    "keywords": [
+        "sulu",
+        "symfony",
+        "tailwind",
+        "blocks",
+        "columns"
+    ],
     "authors": [
         {
             "name": "Christian Säum",
@@ -19,12 +25,15 @@
         "symfony/twig-bundle": "^7.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0 || ^12.0"
+        "phpunit/phpunit": "^11.0 || ^12.0",
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0"
     },
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/steeven-th/SuluTailwindThemeBundle.git"
+            "url": "https://github.com/steeven-th/SuluTailwindThemeBundle.git",
+            "no-api": true
         }
     ],
     "autoload": {
@@ -37,6 +46,10 @@
             "Wsc\\SuluBundleTailwindThemeExtraBlocks\\Tests\\": "tests/"
         }
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    "minimum-stability": "stable",
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "stan": "phpstan analyse"
+    }
 }

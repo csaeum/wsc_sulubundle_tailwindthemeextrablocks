@@ -1,0 +1,63 @@
+{# Columns block - 2, 3 or 4 columns side by side, stacked on mobile.
+   Each column renders its own list of content blocks. #}
+{% extends '@ItechWorldSuluTailwindTheme/blocks/common/_block_wrapper.html.twig' %}
+
+{% block block_content %}
+    {% set columnCount = columns|default('2') %}
+    {% if columnCount not in ['2', '3', '4'] %}
+        {% set columnCount = '2' %}
+    {% endif %}
+
+    {# Tailwind has to see every class as a whole word, so the classes are
+       listed here instead of being built from the value. #}
+    {% set gridClasses = {
+        '2': 'grid-cols-1 md:grid-cols-2',
+        '3': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+        '4': 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4',
+    } %}
+    {% set gapClasses = {
+        'none': '[--iw-block-columns-gap:0px]',
+        'sm': '[--iw-block-columns-gap:1rem]',
+        'md': '[--iw-block-columns-gap:1.5rem]',
+        'lg': '[--iw-block-columns-gap:2.5rem]',
+        'xl': '[--iw-block-columns-gap:4rem]',
+    } %}
+    {% set gapKey = columnGap|default('md') %}
+    {% set gapClass = gapClasses[gapKey] ?? gapClasses['md'] %}
+
+    {# The view carries the resolved link targets, keyed by this block's index
+       in the page, then by column. #}
+    {% set blockKey = _key|default(null) %}
+    {% set itemsView = blockKey is not null ? view.blocks[blockKey].items|default([]) : [] %}
+
+    <div class="iw-block-columns iw-block-columns--cols-{{ columnCount }} iw-block-columns--gap-{{ gapKey }}">
+        {% include '@ItechWorldSuluTailwindTheme/blocks/common/_titles.html.twig' with {
+            title: title|default(''),
+            subTitle: subTitle|default(''),
+            titleAlignment: titleAlignment|default('left'),
+            titleTag: titleTag|default('h2'),
+            variant: variant|default(0),
+            separatorMode: separatorMode|default(''),
+            variantConfig: variantConfig|default({})
+        } only %}
+
+        <div class="iw-block-columns__grid grid {{ gridClasses[columnCount] }} {{ gapClass }} gap-[var(--iw-block-columns-gap,1.5rem)]">
+            {% for index, column in items|default([]) %}
+                <div class="iw-block-columns__column min-w-0">
+                    {#- `only`: the blocks of a column must not inherit the settings of this
+                        block (variant, margins, paddings...). They get the page context
+                        they need and the view of their own column. -#}
+                    {% include '@ItechWorldSuluTailwindTheme/components/_blocks.html.twig' with {
+                        blocks: column.blocks|default([]),
+                        view: itemsView[index]|default({}),
+                        content: content|default(null),
+                        extension: extension|default(null),
+                        localizations: localizations|default(null),
+                        urls: urls|default(null),
+                        shadowBaseLocale: shadowBaseLocale|default(null)
+                    } only %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
