@@ -32,7 +32,8 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/steeven-th/SuluTailwindThemeBundle.git"
+            "url": "https://github.com/steeven-th/SuluTailwindThemeBundle.git",
+            "no-api": true
         }
     ],
     "autoload": {
@@ -45,8 +46,7 @@
             "Wsc\\SuluBundleTailwindThemeExtraBlocks\\Tests\\": "tests/"
         }
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
+    "minimum-stability": "stable",
     "scripts": {
         "test": "phpunit",
         "cs": "php-cs-fixer fix --dry-run --diff",
