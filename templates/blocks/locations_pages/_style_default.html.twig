@@ -25,13 +25,16 @@
             {% for category in page.excerptCategories|default([]) %}
                 {% set categoryNames = categoryNames|merge([category.name|default('')]) %}
             {% endfor %}
+            {# Only a same-site path (one leading slash) is kept as link target, anything else is dropped #}
+            {% set pageUrl = page.url|default('') %}
+            {% set pageUrl = (pageUrl starts with '/' and not (pageUrl starts with '//')) ? pageUrl : '' %}
             {% set mapPins = mapPins|merge([{
                 lat: location.lat,
                 lng: location.long,
                 title: page.title|default(''),
                 address: iw_sulu_tailwind_theme_location_address(location),
                 zoom: location.zoom|default(15),
-                url: page.url|default(''),
+                url: pageUrl,
                 categories: categoryNames,
             }]) %}
         {% endif %}
@@ -65,7 +68,12 @@
                     <ul class="iw-block-locations__list space-y-4 list-none p-0 m-0">
                         {% for pin in mapPins %}
                             <li class="iw-block-locations__item {{ iw_sulu_tailwind_theme_radius_class('card', cardRadius|default('')) }} p-5">
-                                <a href="{{ pin.url }}" class="iw-block-locations__item-title block font-semibold mb-2 text-[var(--iw-variant-title-color,inherit)]">{{ pin.title }}</a>
+                                {% if pin.url is not empty %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: pageUrl above keeps only paths with a single leading slash, so no javascript: URI reaches the href #}
+                                    <a href="{{ pin.url }}" class="iw-block-locations__item-title block font-semibold mb-2 text-[var(--iw-variant-title-color,inherit)]">{{ pin.title }}</a>
+                                {% else %}
+                                    <span class="iw-block-locations__item-title block font-semibold mb-2 text-[var(--iw-variant-title-color,inherit)]">{{ pin.title }}</span>
+                                {% endif %}
                                 {% if pin.address is not empty %}
                                     <p class="iw-block-locations__item-address whitespace-pre-line text-[var(--iw-variant-paragraph-color,inherit)]">{{ pin.address }}</p>
                                 {% endif %}

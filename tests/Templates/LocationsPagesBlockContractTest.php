@@ -85,7 +85,8 @@ final class LocationsPagesBlockContractTest extends TestCase
     {
         $template = (string) file_get_contents(ThemeBundleLocator::root() . self::TEMPLATE);
 
-        self::assertStringContainsString('url: page.url', $template);
+        self::assertStringContainsString('url: pageUrl', $template);
+        self::assertStringContainsString("pageUrl starts with '/'", $template);
         self::assertStringContainsString('categories: categoryNames', $template);
         self::assertStringContainsString("'locations_filter_all'", (string) file_get_contents(ThemeBundleLocator::root() . '/templates/components/_locations_map.html.twig') . "'locations_filter_all'");
     }
