@@ -29,5 +29,11 @@
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_info": "Höhe der Karte. Die Karte zeigt immer alle Pins im sichtbaren Bereich.",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_sm": "Klein",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_md": "Mittel",
-    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Groß"
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Groß",
+    "wsc_sulu_tailwind_theme_extra_blocks.block.locations_pages": "Standorte aus Seiten (Karte)",
+    "wsc_sulu_tailwind_theme_extra_blocks.content_group_pages": "Seiten",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source": "Seiten mit Standort",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source_info": "Die Seiten wählen (z. B. alle Mitglieder). Jede Seite mit ausgefülltem Feld „location“ bekommt einen Pin, das Popup verlinkt auf die Seite.",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter": "Filter nach Kategorie",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter_info": "Zeigt auf der Karte Schaltflächen, mit denen Besucher nur Pins einer Kategorie sehen (Kategorien aus dem Reiter „Excerpt“ der Seiten)."
 }

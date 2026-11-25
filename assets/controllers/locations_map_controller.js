@@ -24,13 +24,18 @@ import LocationMapController from '@itech-world/sulu-tailwind-theme-bundle/contr
  * are not a public API of the theme bundle; LocationsMapControllerContractTest
  * fails when they disappear.
  *
- * Values: `pins` is a JSON list of { lat, lng, title, address, zoom }. The
+ * Values: `pins` is a JSON list of { lat, lng, title, address, zoom, url?, categories? }.
+ * A pin with `url` gets a link to that page in its popup. With `categoryFilter`
+ * a button bar in the map shows only the pins of one category. The
  * tile URL, attribution, scroll-zoom mode, marker URL and hint texts are the
  * ones of the parent and come from the theme config (Components > Maps).
  */
 export default class extends LocationMapController {
     static values = {
         pins: { type: Array, default: [] },
+        categoryFilter: { type: Boolean, default: false },
+        allLabel: { type: String, default: 'All' },
+        filterLabel: { type: String, default: '' },
     };
 
     /**
@@ -66,6 +71,7 @@ export default class extends LocationMapController {
 
         const icon = this._buildMarkerIcon();
         const points = [];
+        this.pinMarkers = [];
 
         pins.forEach((pin) => {
             const point = [Number(pin.lat), Number(pin.lng)];
@@ -76,6 +82,8 @@ export default class extends LocationMapController {
                 keyboard: true,
                 title: pin.title || undefined,
             }).addTo(this.map);
+
+            this.pinMarkers.push({ marker, categories: pin.categories || [] });
 
             const popup = this._buildPinPopup(pin);
             if (popup) {
@@ -89,9 +97,85 @@ export default class extends LocationMapController {
             this.map.fitBounds(points, { padding: [40, 40], maxZoom: 16 });
         }
 
+        if (this.categoryFilterValue) {
+            this._addCategoryFilter();
+        }
+
         if (cooperative) {
             this._setupCooperativeGestures();
         }
+    }
+
+    /**
+     * Add a button bar to the map that shows only the pins of one category.
+     * Real buttons with aria-pressed, so keyboard and screen readers work.
+     * Nothing is added when no pin has a category.
+     */
+    _addCategoryFilter() {
+        const names = [...new Set(this.pinMarkers.flatMap((entry) => entry.categories).filter(Boolean))].sort(
+            (a, b) => a.localeCompare(b)
+        );
+        if (names.length === 0) return;
+
+        const bar = document.createElement('div');
+        bar.className = 'iw-locations-map__filter';
+        bar.setAttribute('role', 'group');
+        // The bundle ships no stylesheet: a minimal inline look that works with any theme.
+        // The classes stay as hooks for a project's own CSS.
+        Object.assign(bar.style, {
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.25rem',
+            maxWidth: 'calc(100% - 4rem)',
+            margin: '0.5rem',
+        });
+        if (this.filterLabelValue) bar.setAttribute('aria-label', this.filterLabelValue);
+
+        const buttons = [];
+        const select = (selected) => {
+            this.pinMarkers.forEach(({ marker, categories }) => {
+                const visible = selected === null || categories.includes(selected);
+                if (visible) {
+                    marker.addTo(this.map);
+                } else {
+                    marker.remove();
+                }
+            });
+            buttons.forEach(({ button, name }) => {
+                const pressed = name === selected;
+                button.setAttribute('aria-pressed', String(pressed));
+                button.style.background = pressed ? '#1f2937' : '#ffffff';
+                button.style.color = pressed ? '#ffffff' : '#1f2937';
+            });
+        };
+
+        [null, ...names].forEach((name) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'iw-locations-map__filter-button';
+            button.textContent = name === null ? this.allLabelValue : name;
+            Object.assign(button.style, {
+                padding: '0.25rem 0.75rem',
+                border: '1px solid #1f2937',
+                borderRadius: '9999px',
+                font: 'inherit',
+                fontSize: '0.875rem',
+                cursor: 'pointer',
+            });
+            button.addEventListener('click', () => select(name));
+            buttons.push({ button, name });
+            bar.appendChild(button);
+        });
+
+        // Keep clicks and wheel on the buttons away from the map
+        L.DomEvent.disableClickPropagation(bar);
+        L.DomEvent.disableScrollPropagation(bar);
+
+        const Control = L.Control.extend({
+            onAdd: () => bar,
+        });
+        new Control({ position: 'topleft' }).addTo(this.map);
+        select(null);
     }
 
     /**
@@ -112,7 +196,16 @@ export default class extends LocationMapController {
         if (pin.title) {
             const title = document.createElement('strong');
             title.className = 'iw-location-map__popup-title';
-            title.textContent = pin.title;
+            // Only same-site paths become a link: a page URL from Sulu's routing starts with one slash
+            if (pin.url && pin.url.startsWith('/') && !pin.url.startsWith('//')) {
+                const page = document.createElement('a');
+                page.className = 'iw-location-map__popup-link iw-location-map__popup-page';
+                page.href = pin.url;
+                page.textContent = pin.title;
+                title.appendChild(page);
+            } else {
+                title.textContent = pin.title;
+            }
             content.appendChild(title);
         }
 

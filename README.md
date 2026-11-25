@@ -12,6 +12,7 @@ Blocks:
 |-------|--------------|
 | `columns` | 2, 3 or 4 columns side by side, each column takes any other block |
 | `locations` | One map with several pins (the theme's `location` block has one) |
+| `locations_pages` | One map whose pins come from pages (smart content): popup links to the page, optional filter by category |
 
 ## Requirements
 
@@ -113,7 +114,11 @@ bin/adminconsole cache:clear
 A template of the project wins over the one of the theme bundle (same key
 `iw_theme_default`), so "Default page" now offers **Columns** next to all other
 blocks, plus **Locations (multiple pins)**. For your own page templates add
-`<type ref="columns"/>` and `<type ref="locations"/>` to their block list.
+`<type ref="columns"/>`, `<type ref="locations"/>` and `<type ref="locations_pages"/>` to their block list.
+
+### Block `locations_pages`
+
+Every selected page that has a Sulu `location` field named `location` gets a pin. The popup links to the page, the categories of the page (Excerpt tab) become buttons in the map that show only the pins of one category. The filter is built with JavaScript and ships with an inline look, the classes `iw-locations-map__filter` and `iw-locations-map__filter-button` are hooks for your own CSS.
 
 > Why not automatically? Sulu builds the admin form of a page from the template
 > and its JSON schema. When a bundle registers a second file with the key of an

@@ -1,0 +1,136 @@
+<?xml version="1.0" ?>
+<!--
+    Global block type: Locations from pages
+
+    One map whose pins come from pages (Sulu smart content, provider "pages").
+    Every selected page that has a Sulu location field named "location" gets a
+    pin. The popup links to the page, and the categories of the page (Excerpt
+    tab) become a filter on the map. Use it for member, shop or branch lists;
+    the block "locations" is for pins typed in by hand.
+
+    The shared fragments are included straight from the theme bundle, which is
+    a sibling in vendor/ (see the note in columns.xml about "symlink": false).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>locations_pages</key>
+    <meta>
+        <title>wsc_sulu_tailwind_theme_extra_blocks.block.locations_pages</title>
+    </meta>
+
+    <properties>
+        <!-- ── Content ── -->
+        <section name="content">
+            <meta><title>iw_sulu_tailwind_theme.content</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-heading.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <property name="contentHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.content_group_pages</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="pages" type="smart_content" mandatory="true">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.pages_source</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.pages_source_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="provider" value="pages"/>
+                        <param name="max_per_page" value="500"/>
+                        <param name="properties" type="collection">
+                            <param name="title" value="title"/>
+                            <param name="url" value="url"/>
+                            <param name="location" value="location"/>
+                            <param name="excerptCategories" value="excerpt.categories"/>
+                        </param>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
+        <!-- ── Appearance ── -->
+        <section name="appearance">
+            <meta><title>iw_sulu_tailwind_theme.appearance</title></meta>
+            <properties>
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-variant.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+
+        <!-- ── Settings ── -->
+        <section name="settings">
+            <meta><title>iw_sulu_tailwind_theme.settings</title></meta>
+            <properties>
+                <property name="locationsHeading" type="heading">
+                    <params>
+                        <param name="label">
+                            <meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_group</title></meta>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="layout" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="map_only"/>
+                        <param name="values" type="collection">
+                            <param name="map_only"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_map_only</title></meta></param>
+                            <param name="map_with_list"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_layout_map_with_list</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="categoryFilter" type="checkbox" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="true"/>
+                    </params>
+                </property>
+
+                <property name="mapHeight" type="single_select" colspan="6">
+                    <meta>
+                        <title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height</title>
+                        <info_text>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="md"/>
+                        <param name="values" type="collection">
+                            <param name="sm"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_sm</title></meta></param>
+                            <param name="md"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_md</title></meta></param>
+                            <param name="lg"><meta><title>wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-spacing.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-card-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-image-radius.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+                <xi:include href="../../../../../itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/block-surfaces.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+    </properties>
+</template>

@@ -29,5 +29,11 @@
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_info": "Hauteur de la carte. La carte affiche toujours tous les repères.",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_sm": "Petite",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_md": "Moyenne",
-    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Grande"
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Grande",
+    "wsc_sulu_tailwind_theme_extra_blocks.block.locations_pages": "Lieux issus de pages (carte)",
+    "wsc_sulu_tailwind_theme_extra_blocks.content_group_pages": "Pages",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source": "Pages avec un lieu",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source_info": "Choisissez les pages (p. ex. tous les membres). Chaque page dont le champ « location » est rempli reçoit une épingle, la bulle renvoie vers la page.",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter": "Filtrer par catégorie",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter_info": "Affiche sur la carte des boutons pour ne voir que les épingles d'une catégorie (catégories de l'onglet Excerpt des pages)."
 }

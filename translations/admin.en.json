@@ -29,5 +29,11 @@
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_info": "Height of the map. The map always fits all pins into view.",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_sm": "Small",
     "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_md": "Medium",
-    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Large"
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_map_height_lg": "Large",
+    "wsc_sulu_tailwind_theme_extra_blocks.block.locations_pages": "Locations from pages (map)",
+    "wsc_sulu_tailwind_theme_extra_blocks.content_group_pages": "Pages",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source": "Pages with a location",
+    "wsc_sulu_tailwind_theme_extra_blocks.pages_source_info": "Select the pages (e.g. all members). Every page with a filled \"location\" field gets a pin, the popup links to the page.",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter": "Filter by category",
+    "wsc_sulu_tailwind_theme_extra_blocks.locations_category_filter_info": "Shows buttons on the map so visitors can see only the pins of one category (categories from the Excerpt tab of the pages)."
 }
