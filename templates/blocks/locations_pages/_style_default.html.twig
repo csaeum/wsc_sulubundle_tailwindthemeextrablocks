@@ -1,0 +1,89 @@
+{# Locations from pages block - one map, one pin per page, popup links to the page, optional category filter. #}
+{% extends '@ItechWorldSuluTailwindTheme/blocks/common/_block_wrapper.html.twig' %}
+
+{% block block_content %}
+    {% set layoutKey = layout|default('map_only') %}
+    {% if layoutKey not in ['map_only', 'map_with_list'] %}
+        {% set layoutKey = 'map_only' %}
+    {% endif %}
+
+    {# Tailwind has to see every class as a whole word, so the classes are listed here. #}
+    {% set heightClasses = {
+        'sm': 'h-[300px] md:h-[350px]',
+        'md': 'h-[400px] md:h-[500px]',
+        'lg': 'h-[500px] md:h-[650px]',
+    } %}
+    {% set heightKey = mapHeight|default('md') %}
+    {% set heightClass = heightClasses[heightKey] ?? heightClasses['md'] %}
+
+    {# Only pages with coordinates can be drawn. The page url comes from Sulu's routing, never from typed text. #}
+    {% set mapPins = [] %}
+    {% for page in pages|default([]) %}
+        {% set location = page.location|default(null) %}
+        {% if location is not null and location.lat is defined and location.long is defined %}
+            {% set categoryNames = [] %}
+            {% for category in page.excerptCategories|default([]) %}
+                {% set categoryNames = categoryNames|merge([category.name|default('')]) %}
+            {% endfor %}
+            {# Only a same-site path (one leading slash) is kept as link target, anything else is dropped #}
+            {% set pageUrl = page.url|default('') %}
+            {% set pageUrl = (pageUrl starts with '/' and not (pageUrl starts with '//')) ? pageUrl : '' %}
+            {% set mapPins = mapPins|merge([{
+                lat: location.lat,
+                lng: location.long,
+                title: page.title|default(''),
+                address: iw_sulu_tailwind_theme_location_address(location),
+                zoom: location.zoom|default(15),
+                url: pageUrl,
+                categories: categoryNames,
+            }]) %}
+        {% endif %}
+    {% endfor %}
+
+    {% include '@ItechWorldSuluTailwindTheme/blocks/common/_titles.html.twig' with {
+        title: title|default(''),
+        subTitle: subTitle|default(''),
+        titleAlignment: titleAlignment|default('left'),
+        titleTag: titleTag|default('h2'),
+        variant: variant|default(0)
+    } only %}
+
+    {% if mapPins is not empty %}
+        {% set mapMarkup %}
+            <div class="iw-block-locations__map-wrap {{ iw_sulu_tailwind_theme_radius_class('image', imageRadius|default('')) }} overflow-hidden">
+                {% include '@WscSuluBundleTailwindThemeExtraBlocks/components/_locations_map.html.twig' with {
+                    pins: mapPins,
+                    zoom: (mapPins|first).zoom,
+                    label: title|default(''),
+                    mapClass: 'iw-block-locations__map w-full ' ~ heightClass,
+                    categoryFilter: categoryFilter ?? true,
+                } only %}
+            </div>
+        {% endset %}
+
+        <div class="iw-block-locations iw-block-locations--{{ layoutKey|replace({'_': '-'}) }} iw-block-locations--height-{{ heightKey }}">
+            {% if layoutKey == 'map_with_list' %}
+                <div class="iw-block-locations__layout grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <div class="iw-block-locations__map-col lg:col-span-2 min-w-0">{{ mapMarkup }}</div>
+                    <ul class="iw-block-locations__list space-y-4 list-none p-0 m-0">
+                        {% for pin in mapPins %}
+                            <li class="iw-block-locations__item {{ iw_sulu_tailwind_theme_radius_class('card', cardRadius|default('')) }} p-5">
+                                {% if pin.url is not empty %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: pageUrl above keeps only paths with a single leading slash, so no javascript: URI reaches the href #}
+                                    <a href="{{ pin.url }}" class="iw-block-locations__item-title block font-semibold mb-2 text-[var(--iw-variant-title-color,inherit)]">{{ pin.title }}</a>
+                                {% else %}
+                                    <span class="iw-block-locations__item-title block font-semibold mb-2 text-[var(--iw-variant-title-color,inherit)]">{{ pin.title }}</span>
+                                {% endif %}
+                                {% if pin.address is not empty %}
+                                    <p class="iw-block-locations__item-address whitespace-pre-line text-[var(--iw-variant-paragraph-color,inherit)]">{{ pin.address }}</p>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% else %}
+                {{ mapMarkup }}
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

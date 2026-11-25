@@ -14,6 +14,7 @@
      - zoom: zoom of a single pin (several pins are fitted into view)
      - label: aria-label of the map
      - mapClass: sizing classes (height utilities)
+     - categoryFilter: show the category buttons in the map (pins carry `categories`), default false
 #}
 {% if pins is defined and pins is not empty %}
     {% set osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors' %}
@@ -78,6 +79,9 @@
          {% endif %}
          data-wsc-locations-map-pins-value="{{ pins|json_encode }}"
          data-wsc-locations-map-zoom-value="{{ zoom|default(15) }}"
+         data-wsc-locations-map-category-filter-value="{{ categoryFilter|default(false) ? 'true' : 'false' }}"
+         data-wsc-locations-map-all-label-value="{{ 'wsc_sulu_tailwind_theme_extra_blocks.locations_filter_all'|trans }}"
+         data-wsc-locations-map-filter-label-value="{{ 'wsc_sulu_tailwind_theme_extra_blocks.locations_filter_label'|trans }}"
          data-wsc-locations-map-tile-url-value="{{ tileUrl }}"
          data-wsc-locations-map-attribution-value="{{ tileAttribution }}"
          data-wsc-locations-map-scroll-zoom-value="{{ iw_sulu_tailwind_theme.components_mapsScrollZoom|default('ctrl') }}"
