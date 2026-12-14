@@ -1,0 +1,42 @@
+{#
+    Content-block dispatcher of the theme bundle, extended by the WSC extra blocks.
+
+    This file replaces `@ItechWorldSuluTailwindTheme/components/_blocks.html.twig`
+    (the bundle registers its directory as a higher-priority path of that Twig
+    namespace). The original dispatcher only looks for block templates inside
+    the theme bundle, so a block of this bundle would silently not be rendered.
+
+    Behaviour:
+    - Block types of this bundle render with their own template.
+    - Every other type goes through the theme bundle's resolver, exactly as in
+      the original dispatcher.
+
+    If the theme bundle changes its dispatcher, compare this file with the new
+    original: the `else` branch below is a copy of its loop.
+
+    Parameters:
+    - blocks: the list of content blocks (content.blocks)
+#}
+{% set wscBlockTemplates = {
+    'columns': '@WscSuluBundleTailwindThemeExtraBlocks/blocks/columns/_style_default.html.twig',
+    'locations': '@WscSuluBundleTailwindThemeExtraBlocks/blocks/locations/_style_default.html.twig',
+    'locations_pages': '@WscSuluBundleTailwindThemeExtraBlocks/blocks/locations_pages/_style_default.html.twig',
+} %}
+
+{% if blocks is defined and blocks is iterable %}
+    {% for blockKey, contentBlock in blocks %}
+        {% set blockType = contentBlock.type|default('text') %}
+
+        {% if wscBlockTemplates[blockType] is defined %}
+            {# `_key` is the index of the block in the page: the wrapper needs it
+               to reach the view data (link targets of buttons). #}
+            {% include wscBlockTemplates[blockType] with contentBlock|merge({_key: blockKey}) %}
+        {% else %}
+            {% set templatePath = iw_sulu_tailwind_theme_block_template(blockType, contentBlock.style|default('')) %}
+
+            {% if templatePath is not null %}
+                {% include templatePath with contentBlock|merge({_key: blockKey}) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}

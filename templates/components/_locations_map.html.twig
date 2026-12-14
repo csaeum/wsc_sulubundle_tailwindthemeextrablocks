@@ -1,0 +1,113 @@
+{# Locations map - one interactive Leaflet map with several pins.
+
+   Counterpart of `@ItechWorldSuluTailwindTheme/components/_location_map.html.twig`,
+   which handles exactly one pin. Everything that is configuration comes from the
+   theme bundle (Components > Maps: tile provider, custom tile URL, scroll-zoom,
+   marker image and icon) and the consent logic is the theme's own, so the map
+   behaves like the one of the location block.
+
+   The tile presets are a copy of the theme's table (it is not reachable from
+   outside). LocationsTemplateContractTest compares both and fails when they differ.
+
+   Expected variables:
+     - pins: list of { lat, lng, title, address } - required, at least one
+     - zoom: zoom of a single pin (several pins are fitted into view)
+     - label: aria-label of the map
+     - mapClass: sizing classes (height utilities)
+     - categoryFilter: show the category buttons in the map (pins carry `categories`), default false
+#}
+{% if pins is defined and pins is not empty %}
+    {% set osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors' %}
+    {% set cartoAttribution = osmAttribution ~ ' &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>' %}
+    {% set tilePresets = {
+        'osm': { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: osmAttribution },
+        'carto_voyager': { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', attribution: cartoAttribution },
+        'carto_positron': { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', attribution: cartoAttribution },
+        'carto_dark': { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', attribution: cartoAttribution },
+    } %}
+
+    {% set mapsProvider = iw_sulu_tailwind_theme.components_mapsTileProvider|default('osm') %}
+    {% if mapsProvider == 'custom' and iw_sulu_tailwind_theme.components_mapsCustomTileUrl|default('') is not empty %}
+        {% set tileUrl = iw_sulu_tailwind_theme.components_mapsCustomTileUrl %}
+        {% set tileAttribution = iw_sulu_tailwind_theme.components_mapsCustomAttribution|default(osmAttribution) %}
+        {% set consentService = 'maps' %}
+    {% else %}
+        {% set mapsProvider = tilePresets[mapsProvider] is defined ? mapsProvider : 'osm' %}
+        {% set tilePreset = tilePresets[mapsProvider] %}
+        {% set tileUrl = tilePreset.url %}
+        {% set tileAttribution = tilePreset.attribution %}
+        {% set consentService = mapsProvider == 'osm' ? 'openstreetmap' : 'carto' %}
+    {% endif %}
+    {% set consentMode = iw_sulu_tailwind_theme_consent_mode() %}
+    {% set needsConsent = consentMode != 'none' %}
+    {% set mapLabel = label|default('') is not empty ? label : 'iw_sulu_tailwind_theme.map'|trans %}
+
+    {# Custom marker image from the media library (replaces the themed SVG pin) #}
+    {% set markerMedia = iw_sulu_tailwind_theme.components_mapsMarkerMedia|default(null) %}
+    {% set markerUrl = null %}
+    {% if markerMedia is not null and markerMedia.id|default(null) is not null %}
+        {% set resolvedMarker = sulu_resolve_media(markerMedia.id, app.request.locale) %}
+        {% if resolvedMarker is not null %}
+            {% set markerUrl = resolvedMarker.url|default(null) %}
+        {% endif %}
+    {% endif %}
+
+    {# The marker pictogram of the theme library. It travels in a <template>, not
+       in a data attribute: SVG source carries quotes. A media wins over it. #}
+    {% set markerIconName = iw_sulu_tailwind_theme.components_mapsMarkerIcon|default('') %}
+    {% set markerSvg = (markerUrl is null and markerIconName)
+        ? iw_sulu_tailwind_theme_icon(markerIconName, 'solid', {'aria-hidden': 'true'})
+        : '' %}
+
+    {% if needsConsent %}
+    <div class="iw-location-map-consent {{ mapClass|default('') }}"
+         role="region"
+         aria-label="{{ mapLabel }}"
+         data-controller="consent"
+         data-consent-service-value="{{ consentService }}"
+         data-consent-mode-value="{{ consentMode }}"
+         data-consent-controller-value="wsc-locations-map">
+    {% endif %}
+    <div class="iw-location-map iw-locations-map{{ needsConsent ? '' : ' ' ~ mapClass|default('') }}"
+         {% if needsConsent %}
+         data-consent-target="frame"
+         hidden
+         {% else %}
+         role="region"
+         aria-label="{{ mapLabel }}"
+         data-controller="wsc-locations-map"
+         {% endif %}
+         data-wsc-locations-map-pins-value="{{ pins|json_encode }}"
+         data-wsc-locations-map-zoom-value="{{ zoom|default(15) }}"
+         data-wsc-locations-map-category-filter-value="{{ categoryFilter|default(false) ? 'true' : 'false' }}"
+         data-wsc-locations-map-all-label-value="{{ 'wsc_sulu_tailwind_theme_extra_blocks.locations_filter_all'|trans }}"
+         data-wsc-locations-map-filter-label-value="{{ 'wsc_sulu_tailwind_theme_extra_blocks.locations_filter_label'|trans }}"
+         data-wsc-locations-map-tile-url-value="{{ tileUrl }}"
+         data-wsc-locations-map-attribution-value="{{ tileAttribution }}"
+         data-wsc-locations-map-scroll-zoom-value="{{ iw_sulu_tailwind_theme.components_mapsScrollZoom|default('ctrl') }}"
+         data-wsc-locations-map-marker-url-value="{{ markerUrl ?? '' }}"
+         data-wsc-locations-map-external-label-value="{{ 'iw_sulu_tailwind_theme.open_map'|trans }}"
+         data-wsc-locations-map-hint-scroll-value="{{ 'iw_sulu_tailwind_theme.map_hint_scroll'|trans }}"
+         data-wsc-locations-map-hint-scroll-mac-value="{{ 'iw_sulu_tailwind_theme.map_hint_scroll_mac'|trans }}"
+         data-wsc-locations-map-hint-touch-value="{{ 'iw_sulu_tailwind_theme.map_hint_touch'|trans }}"
+    >
+        {%- if markerSvg -%}
+            <template data-wsc-locations-map-target="markerIcon">{{ markerSvg }}</template>
+        {%- endif -%}
+        <noscript>
+            {% for pin in pins %}
+                <a href="https://www.openstreetmap.org/?mlat={{ pin.lat }}&mlon={{ pin.lng }}#map=15/{{ pin.lat }}/{{ pin.lng }}" target="_blank" rel="noopener noreferrer" class="iw-location-map__noscript block">
+                    {{ pin.title|default('') is not empty ? pin.title : 'iw_sulu_tailwind_theme.open_map'|trans }} &#8599;
+                </a>
+            {% endfor %}
+        </noscript>
+    </div>
+    {% if needsConsent %}
+        {% include '@ItechWorldSuluTailwindTheme/components/_consent_placeholder.html.twig' with {
+            service: consentService,
+            consentMode: consentMode,
+            details: '',
+        } only %}
+    </div>
+    {% endif %}
+{% endif %}
