@@ -1,5 +1,5 @@
 # ci.yml - WSC Sulu Tailwind Theme Extra Blocks - START
-# Stufe 1 (Forgejo-Runner): läuft bei jedem Push und bei Versions-Tags v*.
+# Stufe 1 (Forgejo-Runner): läuft bei jedem Push und bei Release-Tags vJJJJ-MM-X.
 # Ohne externe Actions: Checkout per git, Werkzeuge mit festen Versionen und
 # fest eingetragener SHA256-Prüfsumme. Aufbau wie in den anderen WSC-Bundles
 # (zuletzt wsc_sulubundle_walkeros).
@@ -8,7 +8,7 @@ name: CI
 on:
   push:
     branches: ['**']
-    tags: ['v*']
+    tags: ['v[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9]*']
 
 jobs:
   # ----------------------------------------------------------------------------
@@ -163,7 +163,7 @@ jobs:
             --config p/php --config p/javascript --config p/security-audit .
 
   # ----------------------------------------------------------------------------
-  # Release-Paket: nur bei Tags v* (Format vJJJJ-MM-X) und nur, wenn alle Gates
+  # Release-Paket: nur bei Tags vJJJJ-MM-X (siehe Trigger) und nur, wenn alle Gates
   # grün sind. Der Inhalt des Pakets steuert .gitattributes (export-ignore).
   # Baut das Paket und hängt das ZIP an das Forgejo-Release des Tags; gibt es
   # das Release noch nicht, wird es angelegt (Release-Notes pflegt man dort).
